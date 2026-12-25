@@ -73,26 +73,23 @@
         <main class="lg:col-span-7 p-4 sm:p-7 lg:p-8 flex flex-col justify-between gap-6">
             <!-- Top Bar: Brand + Role Switcher -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25">
+                <a href="{{ url('/') }}" title="Kembali ke Beranda" class="inline-flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25 group-hover:opacity-90 transition-opacity">
                         <i class="fa-solid fa-couch text-xs"></i>
                     </div>
                     <span class="font-heading text-base font-bold tracking-[0.2em] text-gray-900 leading-none">DECOR</span>
                 </a>
 
-                <a href="{{ route('role.selection') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-primary transition-colors">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Ganti Peran</span>
-                </a>
+                <nav aria-label="Pilih Peran Registrasi" class="inline-flex items-center p-1 rounded-xl bg-[#FAF5EF] border border-[#EAE0D5]">
+                    <a href="{{ route('register.role', 'customer') }}" aria-current="page" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-primary text-white shadow-sm transition-all">Customer</a>
+                    <a href="{{ route('register.role', 'seller') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Seller</a>
+                    <a href="{{ route('register.role', 'designer') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Designer</a>
+                </nav>
             </div>
 
             <!-- Form Body -->
             <div class="space-y-5">
-                <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-primary uppercase tracking-widest">Registrasi Customer</p>
-                    <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Buat Akun Baru</h1>
-                    <p class="text-xs text-gray-500">Lengkapi data di bawah untuk mulai berbelanja &amp; mendesain ruangan.</p>
-                </div>
+                <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Buat Akun Customer</h1>
 
                 @if ($errors->any())
                     <div class="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-medium rounded-xl space-y-1">
@@ -198,12 +195,8 @@
                 </form>
             </div>
 
-            <!-- Footer Links -->
-            <div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-primary transition-colors font-medium">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Beranda</span>
-                </a>
+            <!-- Footer Link -->
+            <div class="pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
                 <p>
                     Sudah punya akun?
                     <a href="{{ route('login') }}" class="font-semibold text-primary hover:underline ml-1">Masuk di sini</a>

@@ -73,25 +73,23 @@
         <main class="lg:col-span-7 p-4 sm:p-7 lg:p-8 flex flex-col justify-between gap-5">
             <!-- Top Bar: Brand + Back to Role Selection -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25">
+                <a href="{{ url('/') }}" title="Kembali ke Beranda" class="inline-flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25 group-hover:opacity-90 transition-opacity">
                         <i class="fa-solid fa-couch text-xs"></i>
                     </div>
                     <span class="font-heading text-base font-bold tracking-[0.2em] text-gray-900 leading-none">DECOR</span>
                 </a>
-                <a href="{{ route('role.selection') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-primary transition-colors">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Ganti Peran</span>
-                </a>
+
+                <nav aria-label="Pilih Peran Registrasi" class="inline-flex items-center p-1 rounded-xl bg-[#FAF5EF] border border-[#EAE0D5]">
+                    <a href="{{ route('register.role', 'customer') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Customer</a>
+                    <a href="{{ route('register.role', 'seller') }}" aria-current="page" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-primary text-white shadow-sm transition-all">Seller</a>
+                    <a href="{{ route('register.role', 'designer') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Designer</a>
+                </nav>
             </div>
 
             <!-- Form Body -->
             <div class="space-y-5">
-                <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-primary uppercase tracking-widest">Registrasi Seller</p>
-                    <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Daftar Mitra Toko</h1>
-                    <p class="text-xs text-gray-500">Lengkapi 3 langkah singkat berikut untuk mulai berjualan di DECOR.</p>
-                </div>
+                <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Daftar Mitra Toko</h1>
 
                 <!-- 3-Step Indicator -->
                 <div class="grid grid-cols-3 gap-2">
@@ -289,12 +287,8 @@
                 </form>
             </div>
 
-            <!-- Footer Links -->
-            <div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-primary transition-colors font-medium">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Beranda</span>
-                </a>
+            <!-- Footer Link -->
+            <div class="pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
                 <p>
                     Sudah punya akun?
                     <a href="{{ route('login') }}" class="font-semibold text-primary hover:underline ml-1">Masuk di sini</a>
@@ -359,28 +353,36 @@
     </div>
 
     <!-- Terms Modal (Seller) -->
-    <div id="terms-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm">
+    <div id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm">
         <div class="flex items-center justify-center min-h-screen p-4">
             <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
                 <div class="flex justify-between items-center border-b border-gray-100 pb-4">
                     <div>
                         <p class="text-[10px] font-bold text-primary uppercase tracking-widest">Platform DECOR</p>
-                        <h3 class="text-lg font-bold text-gray-900">Syarat &amp; Ketentuan Seller</h3>
+                        <h3 id="terms-modal-title" class="text-lg font-bold text-gray-900">Syarat &amp; Ketentuan Seller</h3>
                     </div>
-                    <button type="button" onclick="closeTerms()" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer">
+                    <button type="button" onclick="closeTerms()" aria-label="Tutup Syarat &amp; Ketentuan Seller" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer">
                         <i class="fa-solid fa-xmark text-base"></i>
                     </button>
                 </div>
                 <div id="modal-terms-box" class="terms-container">
                     <p class="mb-4">Dengan mendaftarkan akun sebagai Seller, pengguna dianggap telah membaca, memahami, dan menyetujui seluruh syarat dan ketentuan yang berlaku pada platform marketplace.</p>
 
+                    <h4 class="font-bold text-gray-800 mt-5 mb-2 uppercase text-[11px] tracking-wider">Hak Seller</h4>
+                    <ul class="list-disc pl-5 space-y-1.5 text-gray-600">
+                        <li>Seller berhak memasarkan katalog produk furnitur serta menerima pesanan ritel maupun proyek furnitur kustom B2B melalui Seller Portal.</li>
+                        <li>Seller berhak menentukan harga jual, kupon promo, serta menerima atau menolak permintaan proyek kustom (RFQ) sesuai kapasitas produksi workshop.</li>
+                        <li>Seller berhak menerima pencairan dana hasil penjualan dan proyek B2B secara transparan ke rekening terdaftar setelah pesanan selesai atau Berita Acara Serah Terima (BAST) dikonfirmasi.</li>
+                        <li>Seller berhak memperoleh perlindungan dan peninjauan secara objektif apabila terdapat pengajuan komplain atau retur yang tidak disertai bukti yang sah.</li>
+                    </ul>
+
                     <h4 class="font-bold text-gray-800 mt-5 mb-2 uppercase text-[11px] tracking-wider">Kewajiban Seller</h4>
                     <ul class="list-disc pl-5 space-y-1.5 text-gray-600">
                         <li>Seller wajib memberikan informasi produk secara lengkap, jelas, dan sesuai dengan kondisi asli produk, termasuk nama produk, deskripsi, harga, stok, ukuran, warna, dan foto produk.</li>
-                        <li>Seller dilarang menjual produk yang melanggar hukum, produk ilegal, barang terlarang, produk palsu, maupun barang yang tidak sesuai dengan peraturan yang berlaku.</li>
-                        <li>Seller wajib menjaga kualitas produk dan memastikan barang yang dikirim kepada customer dalam kondisi baik, layak, dan sesuai dengan deskripsi produk yang ditampilkan.</li>
-                        <li>Seller wajib memproses dan mengirimkan pesanan customer tepat waktu sesuai dengan ketentuan pengiriman yang berlaku pada platform.</li>
-                        <li>Seller wajib memberikan tanggapan yang baik terhadap pertanyaan, komplain, maupun permintaan pengembalian barang dari customer sesuai prosedur yang berlaku.</li>
+                        <li>Seller wajib menjaga kualitas produk dan memastikan barang yang dikirim kepada pelanggan dalam kondisi baik, layak, dan sesuai dengan deskripsi produk yang ditampilkan.</li>
+                        <li>Seller wajib memproses dan mengirimkan pesanan tepat waktu sesuai dengan ketentuan pengiriman yang berlaku pada platform.</li>
+                        <li>Seller wajib memperbarui dokumentasi progres 5 tahap produksi dan pengecekan mutu (QC) secara berkala pada setiap pesanan furnitur kustom B2B.</li>
+                        <li>Seller wajib memberikan tanggapan yang baik terhadap pertanyaan, komplain, maupun permintaan pengembalian barang sesuai prosedur yang berlaku.</li>
                     </ul>
 
                     <h4 class="font-bold text-gray-800 mt-5 mb-2 uppercase text-[11px] tracking-wider">Larangan Bagi Seller</h4>
@@ -469,6 +471,13 @@
             document.body.style.overflow = 'auto';
         }
 
+        document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('terms-modal');
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                closeTerms();
+            }
+        });
+
         function acceptTerms() {
             termsCheckbox.disabled = false;
             termsCheckbox.classList.remove('cursor-not-allowed');
@@ -508,6 +517,62 @@
 
         document.getElementById('accNumber')?.addEventListener('input', function (e) {
             e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        // Validasi menyeluruh seluruh 3 tahap saat klik Daftar Sekarang (user tetap bebas loncat antar tahap)
+        document.querySelector('form[method="POST"]')?.addEventListener('submit', function (e) {
+            const requiredFields = [
+                { id: 'username', label: 'Username', step: 1 },
+                { id: 'store_name', label: 'Nama Toko / Workshop', step: 1 },
+                { id: 'email', label: 'Email Bisnis', step: 1 },
+                { id: 'password', label: 'Password', step: 1 },
+                { id: 'password_confirmation', label: 'Konfirmasi Password', step: 1 },
+                { id: 'name', label: 'Nama Pemilik', step: 2 },
+                { id: 'phone', label: 'No. Telepon', step: 2 },
+                { id: 'bank_name', label: 'Nama Bank', step: 2 },
+                { id: 'accNumber', label: 'No. Rekening', step: 2 },
+                { id: 'store_address', label: 'Alamat Workshop', step: 3 },
+            ];
+
+            let alertBox = document.getElementById('client-validation-alert');
+            if (!alertBox) {
+                alertBox = document.createElement('div');
+                alertBox.id = 'client-validation-alert';
+                alertBox.className = 'mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700 hidden';
+                this.prepend(alertBox);
+            }
+
+            const showErr = (msg, step, el) => {
+                e.preventDefault();
+                nextStep(step);
+                alertBox.textContent = msg;
+                alertBox.classList.remove('hidden');
+                if (el) {
+                    el.classList.add('ring-2', 'ring-red-400', 'border-red-400');
+                    el.focus();
+                    el.addEventListener('input', () => el.classList.remove('ring-2', 'ring-red-400', 'border-red-400'), { once: true });
+                }
+            };
+
+            for (const f of requiredFields) {
+                const el = document.getElementById(f.id);
+                if (!el || !el.value.trim()) {
+                    return showErr(`Kolom "${f.label}" pada Tahap ${f.step} wajib diisi sebelum mendaftar.`, f.step, el);
+                }
+            }
+
+            const pw = document.getElementById('password');
+            const pwc = document.getElementById('password_confirmation');
+            if (pw && pw.value.length < 8) {
+                return showErr('Password minimal harus terdiri dari 8 karakter.', 1, pw);
+            }
+            if (pw && pwc && pw.value !== pwc.value) {
+                return showErr('Konfirmasi Password tidak cocok dengan Password.', 1, pwc);
+            }
+            if (termsCheckbox && !termsCheckbox.checked) {
+                return showErr('Anda wajib menyetujui Syarat & Ketentuan Seller terlebih dahulu.', 3, termsCheckbox);
+            }
+            alertBox.classList.add('hidden');
         });
 
         (function() {

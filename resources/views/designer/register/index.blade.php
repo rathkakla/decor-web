@@ -60,7 +60,7 @@
 
     <!-- Soft Bright Interior Background -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600&auto=format&fit=crop"
+        <img src="{{ asset('images/auth/register-designer.webp') }}"
              alt="Latar Studio Desain DECOR"
              class="ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-55">
         <div class="absolute inset-0 bg-gradient-to-br from-[#F8F6F4]/85 via-[#F8F6F4]/72 to-[#EFE7DE]/82 backdrop-blur-md"></div>
@@ -73,25 +73,23 @@
         <main class="lg:col-span-7 p-4 sm:p-7 lg:p-8 flex flex-col justify-between gap-5">
             <!-- Top Bar: Brand + Back to Role Selection -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25">
+                <a href="{{ url('/') }}" title="Kembali ke Beranda" class="inline-flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm shadow-primary/25 group-hover:opacity-90 transition-opacity">
                         <i class="fa-solid fa-couch text-xs"></i>
                     </div>
                     <span class="font-heading text-base font-bold tracking-[0.2em] text-gray-900 leading-none">DECOR</span>
                 </a>
-                <a href="{{ route('role.selection') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-primary transition-colors">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Ganti Peran</span>
-                </a>
+
+                <nav aria-label="Pilih Peran Registrasi" class="inline-flex items-center p-1 rounded-xl bg-[#FAF5EF] border border-[#EAE0D5]">
+                    <a href="{{ route('register.role', 'customer') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Customer</a>
+                    <a href="{{ route('register.role', 'seller') }}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-gray-600 hover:text-primary transition-all">Seller</a>
+                    <a href="{{ route('register.role', 'designer') }}" aria-current="page" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-primary text-white shadow-sm transition-all">Designer</a>
+                </nav>
             </div>
 
             <!-- Form Body -->
             <div class="space-y-5">
-                <div class="space-y-1">
-                    <p class="text-[10px] font-bold text-primary uppercase tracking-widest">Registrasi Desainer</p>
-                    <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Daftar Interior Designer</h1>
-                    <p class="text-xs text-gray-500">Lengkapi 3 langkah singkat berikut untuk mulai menampilkan karyamu di DECOR.</p>
-                </div>
+                <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Daftar Interior Designer</h1>
 
                 <!-- 3-Step Indicator -->
                 <div class="grid grid-cols-3 gap-2">
@@ -319,12 +317,8 @@
                 </form>
             </div>
 
-            <!-- Footer Links -->
-            <div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-gray-400 hover:text-primary transition-colors font-medium">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span>Beranda</span>
-                </a>
+            <!-- Footer Link -->
+            <div class="pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
                 <p>
                     Sudah punya akun?
                     <a href="{{ route('login') }}" class="font-semibold text-primary hover:underline ml-1">Masuk di sini</a>
@@ -335,13 +329,13 @@
         <!-- RIGHT SIDE: DESIGNER EDITORIAL SLIDESHOW CARD -->
         <aside class="hidden lg:flex lg:col-span-5 relative rounded-2xl overflow-hidden min-h-[540px] flex-col justify-between p-7 text-white bg-[#2C1810]">
             <div id="registerCardSlideshow" class="absolute inset-0 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1400&auto=format&fit=crop"
+                <img src="{{ asset('images/auth/register-designer.webp') }}"
                      alt="Studio Desain Interior DECOR"
                      class="reg-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop"
+                <img src="{{ asset('images/aesthetic/living.jpg') }}"
                      alt="Arsitektur Interior DECOR"
                      class="reg-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop"
+                <img src="{{ asset('images/aesthetic/bedroom.jpg') }}"
                      alt="Konsep Ruang DECOR"
                      class="reg-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000">
             </div>
@@ -389,25 +383,35 @@
     </div>
 
     <!-- Terms Modal (Designer) -->
-    <div id="terms-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm">
+    <div id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm">
         <div class="flex items-center justify-center min-h-screen p-4">
             <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
                 <div class="flex justify-between items-center border-b border-gray-100 pb-4">
                     <div>
                         <p class="text-[10px] font-bold text-primary uppercase tracking-widest">Platform DECOR</p>
-                        <h3 class="text-lg font-bold text-gray-900">Syarat &amp; Ketentuan Designer</h3>
+                        <h3 id="terms-modal-title" class="text-lg font-bold text-gray-900">Syarat &amp; Ketentuan Designer</h3>
                     </div>
-                    <button type="button" onclick="closeTerms()" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer">
+                    <button type="button" onclick="closeTerms()" aria-label="Tutup Syarat &amp; Ketentuan Designer" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer">
                         <i class="fa-solid fa-xmark text-base"></i>
                     </button>
                 </div>
                 <div id="modal-terms-box" class="terms-container">
                     <p class="mb-4">Dengan mendaftarkan akun sebagai Designer, pengguna dianggap telah membaca, memahami, dan menyetujui seluruh syarat dan ketentuan yang berlaku pada platform marketplace.</p>
 
+                    <h4 class="font-bold text-gray-800 mt-5 mb-2 uppercase text-[11px] tracking-wider">Hak Designer</h4>
+                    <ul class="list-disc pl-5 space-y-1.5 text-gray-600">
+                        <li>Designer berhak mempublikasikan portofolio karya desain interior (termasuk visualisasi panorama 360°) dengan pengakuan atas hak cipta karya pribadi.</li>
+                        <li>Designer berhak mengatur ketersediaan jadwal serta menerima atau menolak permintaan konsultasi klien sesuai kapasitas pengerjaan.</li>
+                        <li>Designer berhak menyusun dan mengajukan penawaran biaya (quotation) jasa desain berdasarkan ruang lingkup dan tingkat kerumitan proyek klien.</li>
+                        <li>Designer berhak menerima pencairan fee konsultasi ke rekening terdaftar serta memantau 5 tahap progres produksi hingga verifikasi BAST pada proyek furnitur kustom B2B.</li>
+                    </ul>
+
                     <h4 class="font-bold text-gray-800 mt-5 mb-2 uppercase text-[11px] tracking-wider">Kewajiban Designer</h4>
                     <ul class="list-disc pl-5 space-y-1.5 text-gray-600">
                         <li>Designer wajib mengunggah karya desain yang merupakan hasil karya sendiri dan bukan hasil plagiarisme atau pencurian karya pihak lain.</li>
                         <li>Designer wajib memastikan desain yang diunggah tidak mengandung unsur yang melanggar hukum, mengandung unsur SARA, pornografi, kekerasan, maupun konten yang tidak pantas.</li>
+                        <li>Designer wajib memberikan layanan dan hasil konsultasi sesuai kesepakatan jadwal serta menjaga kerahasiaan data proyek klien.</li>
+                        <li>Designer wajib melakukan pemeriksaan fisik dan konfirmasi Berita Acara Serah Terima (BAST) secara objektif setelah barang pesanan kustom B2B tiba di lokasi proyek.</li>
                         <li>Designer bertanggung jawab penuh atas seluruh desain dan konten yang diunggah ke dalam platform.</li>
                     </ul>
 
@@ -497,6 +501,13 @@
             document.body.style.overflow = 'auto';
         }
 
+        document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('terms-modal');
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                closeTerms();
+            }
+        });
+
         function acceptTerms() {
             termsCheckbox.disabled = false;
             termsCheckbox.classList.remove('cursor-not-allowed');
@@ -533,6 +544,62 @@
                 }
             });
         }
+
+        // Validasi menyeluruh seluruh 3 tahap saat klik Daftar Sekarang (user tetap bebas loncat antar tahap)
+        document.querySelector('form[method="POST"]')?.addEventListener('submit', function (e) {
+            const requiredFields = [
+                { id: 'username', label: 'Nama Studio / Username', step: 1 },
+                { id: 'email', label: 'Email Profesional', step: 1 },
+                { id: 'passInput', label: 'Password', step: 1 },
+                { id: 'passConfirmInput', label: 'Konfirmasi Password', step: 1 },
+                { id: 'name', label: 'Nama Lengkap', step: 2 },
+                { id: 'phone_number', label: 'No. Telepon', step: 2 },
+                { id: 'experience_years', label: 'Pengalaman (Tahun)', step: 2 },
+                { id: 'specialty', label: 'Spesialisasi', step: 2 },
+                { id: 'address', label: 'Alamat Studio', step: 3 },
+                { id: 'bio', label: 'Bio Singkat', step: 3 },
+            ];
+
+            let alertBox = document.getElementById('client-validation-alert');
+            if (!alertBox) {
+                alertBox = document.createElement('div');
+                alertBox.id = 'client-validation-alert';
+                alertBox.className = 'mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700 hidden';
+                this.prepend(alertBox);
+            }
+
+            const showErr = (msg, step, el) => {
+                e.preventDefault();
+                nextStep(step);
+                alertBox.textContent = msg;
+                alertBox.classList.remove('hidden');
+                if (el) {
+                    el.classList.add('ring-2', 'ring-red-400', 'border-red-400');
+                    el.focus();
+                    el.addEventListener('input', () => el.classList.remove('ring-2', 'ring-red-400', 'border-red-400'), { once: true });
+                }
+            };
+
+            for (const f of requiredFields) {
+                const el = document.getElementById(f.id);
+                if (!el || !el.value.trim()) {
+                    return showErr(`Kolom "${f.label}" pada Tahap ${f.step} wajib diisi sebelum mendaftar.`, f.step, el);
+                }
+            }
+
+            const pw = document.getElementById('passInput');
+            const pwc = document.getElementById('passConfirmInput');
+            if (pw && pw.value.length < 8) {
+                return showErr('Password minimal harus terdiri dari 8 karakter.', 1, pw);
+            }
+            if (pw && pwc && pw.value !== pwc.value) {
+                return showErr('Konfirmasi Password tidak cocok dengan Password.', 1, pwc);
+            }
+            if (termsCheckbox && !termsCheckbox.checked) {
+                return showErr('Anda wajib menyetujui Syarat & Ketentuan Designer terlebih dahulu.', 3, termsCheckbox);
+            }
+            alertBox.classList.add('hidden');
+        });
 
         (function() {
             const slides = document.querySelectorAll('#registerCardSlideshow .reg-slide');
